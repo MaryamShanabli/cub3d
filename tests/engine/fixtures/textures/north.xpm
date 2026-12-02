@@ -1,0 +1,10 @@
+/* XPM */
+static char *north[] = {
+"4 4 2 1",
+"a c #E63946",
+"b c #7F1D1D",
+"abbb",
+"aaab",
+"abbb",
+"bbbb"
+};

@@ -1,0 +1,10 @@
+/* XPM */
+static char *east[] = {
+"4 4 2 1",
+"a c #F4A261",
+"b c #9C4A00",
+"abbb",
+"aaab",
+"abbb",
+"bbbb"
+};

@@ -48,6 +48,16 @@ typedef struct s_player	/* Maryam only */
 	double	plane_y;
 }	t_player;
 
+typedef struct s_keys	/* Maryam only: 1 means pressed, 0 means released */
+{
+	int	w;
+	int	a;
+	int	s;
+	int	d;
+	int	left;
+	int	right;
+}	t_keys;
+
 typedef struct s_game	/* BOTH: one instance, zeroed at start of main */
 {
 	t_scene	scene;	/* Hamdan's part */
@@ -56,6 +66,10 @@ typedef struct s_game	/* BOTH: one instance, zeroed at start of main */
 	t_img	frame;
 	t_img	tex[4];
 	t_player	player;
+	t_keys	keys;
 }	t_game;
+
+void	free_all(t_game *g);
+void	exit_error(t_game *g, char *msg);
 
 #endif

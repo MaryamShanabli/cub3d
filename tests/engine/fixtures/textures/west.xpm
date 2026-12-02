@@ -1,0 +1,10 @@
+/* XPM */
+static char *west[] = {
+"4 4 2 1",
+"a c #457B9D",
+"b c #1D3557",
+"abbb",
+"aaab",
+"abbb",
+"bbbb"
+};

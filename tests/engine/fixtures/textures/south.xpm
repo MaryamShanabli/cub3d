@@ -1,0 +1,10 @@
+/* XPM */
+static char *south[] = {
+"4 4 2 1",
+"a c #2A9D8F",
+"b c #164E48",
+"abbb",
+"aaab",
+"abbb",
+"bbbb"
+};
