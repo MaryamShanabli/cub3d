@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 16:21:24 by helfayez          #+#    #+#             */
-/*   Updated: 2026/11/19 13:18:02 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:08:07 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,12 @@
 int main(int argc, char **argv)
 {
     t_game game;
+    ft_bzero(&game, sizeof(t_game));
     if(argc != 2)
-    {
-        write(2, "Error\n",6);
-        exit(1);
-    }
+        exit_error(NULL, "invalid number of arg");
     if(!check_cub(argv[1]))
-    {
-        write(2, "Error\n",6);
-        exit(1);
-    }
-    scene_value(&game.scene);
+        exit_error(NULL, "map file must have .cub")
+    init_scene(&game.scene);
     pars_cub_file(argv[1], &game);
 
     return(0);

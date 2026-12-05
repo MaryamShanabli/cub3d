@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 15:19:40 by helfayez          #+#    #+#             */
-/*   Updated: 2026/11/19 13:17:48 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:31:22 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ char check_cub(char *myfile)
         return 0;
    return(1);
 }
-void scene_value(t_scene *scene)
+void init_scene(t_scene *scene)
 {
     int i;
     
@@ -40,23 +40,13 @@ void scene_value(t_scene *scene)
     scene -> floor_color = -1;
     scene -> ceil_color = -1;
     scene -> map.grid = NULL;
-}
-void pars_cub_file(char *file_path, t_game *game)
-{
-    int fd;
-    char *line;
+    scene -> map.width = 0;
+    scene -> map.height = 0;
+    scene->spawn_x = -1;
+	scene->spawn_y = -1;
+	scene->spawn_dir = 0;
+	scene->fd = -1;
+	scene->curr_line = NULL;
     
-    fd = open(file_path, O_RDONLY);
-    if(fd < 0)
-    {
-        ft_putendl_fd("Error: cannot open file\n", 2);
-        exit(1);
-    }
-    line = get_next_line(fd);
-    while(line != NULL)
-    {
-        free(line);
-        line = get_next_line(fd);
-    }
-    close(fd);
 }
+
