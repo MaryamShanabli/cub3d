@@ -6,23 +6,23 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 21:29:06 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/05 21:38:15 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:55:12 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "././cub3d.h"
 
-static int	is_player_char(char c)
+int	is_player_char(char c)
 {
 	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
 }
 
-static int	is_valid_map_char(char c)
+ int	is_valid_map_char(char c)
 {
 	return (c == '0' || c == '1' || c == ' ' || is_player_char(c));
 }
 
-static void	check_surroundings(t_game *game, int x, int y)
+void	check_surroundings(t_game *game, int x, int y)
 {
 	t_map	*map;
 

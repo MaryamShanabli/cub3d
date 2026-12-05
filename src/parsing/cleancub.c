@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 14:17:54 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/05 21:22:30 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/05 22:06:51 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ void exit_error(t_game *game, char *msg)
     free_all(game);
     ft_putendl_fd("Error",2);
     if(msg)
-        ft_putendl_fd(msq,2);
+        ft_putendl_fd(msg,2);
     exit(1);
 }
 void	free_split(char **arr)

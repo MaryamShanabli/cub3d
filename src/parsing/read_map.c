@@ -6,13 +6,13 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 21:28:31 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/05 21:31:01 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:54:14 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "././cub3d.h"
 
-static int	is_empty_line(char *line)
+int	is_empty_line(char *line)
 {
 	int	i;
 
@@ -22,7 +22,7 @@ static int	is_empty_line(char *line)
 	return (line[i] == '\0');
 }
 
-static char	*pad_row(t_game *game, char *line, int width)
+char	*pad_row(t_game *game, char *line, int width)
 {
 	char	*row;
 	int		i;
@@ -42,7 +42,7 @@ static char	*pad_row(t_game *game, char *line, int width)
 	return (row);
 }
 
-static void	add_map_line(t_game *game, char *line)
+void	add_map_line(t_game *game, char *line)
 {
 	char	**new_grid;
 	int		len;
@@ -74,7 +74,7 @@ static void	add_map_line(t_game *game, char *line)
 	game->scene.map.height++;
 }
 
-static void	finalize_grid(t_game *game)
+void	finalize_grid(t_game *game)
 {
 	int		y;
 	char	*padded;

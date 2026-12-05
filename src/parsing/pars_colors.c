@@ -6,11 +6,11 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 21:21:13 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/05 21:22:54 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:49:49 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "././cub3d.h"
 
 int	parse_rgb_component(char *str)
 {
