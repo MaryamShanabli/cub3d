@@ -1,10 +1,21 @@
 NAME = cub3D
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I. -I minilibx
+CFLAGS = -Wall -Wextra -Werror -I. -Iminilibx -Isrc/libft
 LDFLAGS = -lXext -lX11 -lm
 
 MLX = minilibx/libmlx.a
-SRC =
+
+PARSING_SRC = src/main.c \
+              src/parsing/Arg_and_Validation.c \
+              src/parsing/cleancub.c \
+              src/parsing/pars_direction.c \
+              src/parsing/pars_colors.c \
+              src/parsing/read_map.c \
+              src/parsing/validate_map.c
+
+LIBFT_SRC = $(wildcard src/libft/*.c)
+
+SRC = $(PARSING_SRC) $(LIBFT_SRC)
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
@@ -16,7 +27,7 @@ $(NAME): $(MLX) $(OBJ)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(MLX):
-	$(MAKE) -C minilibx
+	$(MAKE) -C minilibx CFLAGS="-O3 -I/usr/include -I.. -std=gnu89"
 
 clean:
 	rm -f $(OBJ)
