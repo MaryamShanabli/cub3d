@@ -6,7 +6,7 @@
 /*   By: mshanabl <mshanabl@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 01:35:42 by mshanabl         ###   ########.fr       */
-/*   Updated: 2026/12/02 01:35:42 by mshanabl         ###   ########.fr       */
+/*   Updated: 2026/12/02 23:51:10 by mshanabl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,12 @@ void	engine_start(t_game *game)
 		exit_error(NULL, "Invalid game state");
 	if (game->mlx)
 		exit_error(game, "Engine initialized twice");
+	if (!init_player(game))
+		exit_error(game, "Invalid player spawn direction");
 	init_window(game);
 	init_frame(game);
+	init_textures(game);
+	register_events(game);
+	render_frame(game);
+	mlx_loop(game->mlx);
 }

@@ -1,0 +1,12 @@
+*.o
+*.a
+*.pyc
+__pycache__/
+/cub3D
+/tests/engine/dev_scene
+/tests/engine/test_pixels
+/tests/engine/test_player
+/tests/engine/test_raycast
+/tests/engine/test_texture
+/tests/engine/test_movement
+/tests/engine/test_events
