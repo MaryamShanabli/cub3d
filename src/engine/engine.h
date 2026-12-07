@@ -34,8 +34,8 @@
 
 # define EVENT_KEY_PRESS 2
 # define EVENT_KEY_RELEASE 3
-# define EVENT_FOCUS_IN 8
-# define EVENT_FOCUS_OUT 9
+# define EVENT_FOCUS_IN 9
+# define EVENT_FOCUS_OUT 10
 # define EVENT_EXPOSE 12
 # define EVENT_DESTROY 17
 # define MASK_KEY_PRESS 1L

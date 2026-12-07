@@ -15,7 +15,7 @@
 
 static void	setup_game(t_game *game, char spawn)
 {
-	char	*grid[12];
+	static char	*grid[12];
 	int		i;
 
 	ft_bzero(game, sizeof(*game));
