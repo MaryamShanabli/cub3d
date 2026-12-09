@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 21:21:13 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/05 21:49:49 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/09 22:32:47 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	parse_rgb_component(char *str)
 			return (-1);
 		i++;
 	}
-	while (str[i] == ' ' || str[i] == '\t' || str[i] == '\n')
+	while (str[i] == ' ' || str[i] == '\t' || str[i] == '\n' || str[i] == '\r')
 		i++;
 	if (str[i] != '\0')
 		return (-1);

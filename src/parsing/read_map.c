@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 21:28:31 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/05 21:54:14 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:18:05 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	is_empty_line(char *line)
 	int	i;
 
 	i = 0;
-	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\n')
+	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\n'  || line[i] == '\r')
 		i++;
 	return (line[i] == '\0');
 }
@@ -49,7 +49,7 @@ void	add_map_line(t_game *game, char *line)
 	int		i;
 
 	len = ft_strlen(line);
-	if (len > 0 && line[len - 1] == '\n')
+	if (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r'))
 		len--;
 	if (len > game->scene.map.width)
 		game->scene.map.width = len;

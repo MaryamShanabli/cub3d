@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 20:57:49 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/05 21:26:41 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:11:42 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	pars_map(t_game *game, char **tex_path, char *line)
 		i++;
 	len = ft_strlen(&line[i]);
 	while (len > 0 && (line[i + len - 1] == '\n'
-			|| line[i + len - 1] == ' ' || line[i + len - 1] == '\t'))
+			|| line[i + len - 1] == ' ' || line[i + len - 1] == '\t' || line[i + len - 1] == '\r'))
 		len--;
 	if (len == 0)
 		exit_error(game, "Empty texture path");
@@ -60,7 +60,7 @@ int	parse_element_line(char *line, t_game *game)
 	int	i;
 
 	i = 0;
-	while (line[i] == ' ' || line[i] == '\t')
+	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\r')
 		i++;
 	if (line[i] == '\n' || line[i] == '\0')
 		return (1);
