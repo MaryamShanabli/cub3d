@@ -87,7 +87,7 @@ static int	test_diagonal_and_opposing(void)
 	return (1);
 }
 
-static int	test_bounds(void)
+static int	test_wall_collision(void)
 {
 	t_game	game;
 	int		i;
@@ -99,14 +99,14 @@ static int	test_bounds(void)
 	i = 0;
 	while (i++ < 200)
 		update_player(&game);
-	if (game.player.pos_x != 10.0)
+	if ((int)game.player.pos_x > 9 || game.player.pos_x < 9.7)
 		return (0);
 	setup_game(&game, 'N');
 	game.keys.w = 1;
 	i = 0;
 	while (i++ < 200)
 		update_player(&game);
-	if (game.player.pos_y != 0.0)
+	if ((int)game.player.pos_y < 1 || game.player.pos_y > 1.2)
 		return (0);
 	return (1);
 }
@@ -118,9 +118,9 @@ int	main(void)
 		ft_putendl_fd("Movement vector test failed", 2);
 		return (1);
 	}
-	if (!test_bounds())
+	if (!test_wall_collision())
 	{
-		ft_putendl_fd("Movement bounds test failed", 2);
+		ft_putendl_fd("Movement wall collision test failed", 2);
 		return (1);
 	}
 	ft_putendl_fd("All movement tests passed", 1);
