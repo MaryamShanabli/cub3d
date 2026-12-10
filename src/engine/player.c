@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 
 static int	spawn_index(char spawn)
 {

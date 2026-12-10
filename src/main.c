@@ -21,6 +21,7 @@ int main(int argc, char **argv)
         exit_error(NULL, "map file must have .cub");
     init_scene(&game.scene);
     parse_cub_file(argv[1], &game);
-
+    engine_start(&game);
+    free_all(&game);
     return(0);
 }

@@ -39,17 +39,12 @@ void free_scene(t_scene * scene)
     if(scene -> fd >= 0)
         close(scene -> fd);        
 }
-void free_engine(t_game *game)
-{
-    (void)game;
-}
-
 void free_all(t_game *game) 
 {
     if(!game)
         return ;
     free_scene(&game ->scene);
-    free_engine(game);;
+    free_engine(game);
 }
 void exit_error(t_game *game, char *msg)
 {

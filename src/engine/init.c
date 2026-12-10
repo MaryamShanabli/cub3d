@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 
 static void	init_window(t_game *game)
 {

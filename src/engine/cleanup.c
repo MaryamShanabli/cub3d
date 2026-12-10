@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 #include <stdlib.h>
 
 static void	destroy_image(void *mlx, t_img *img)

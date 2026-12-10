@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 
 static void	set_key(t_keys *keys, int keycode, int state)
 {

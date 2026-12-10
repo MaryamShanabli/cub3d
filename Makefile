@@ -13,9 +13,10 @@ PARSING_SRC = src/main.c \
               src/parsing/read_map.c \
               src/parsing/validate_map.c
 
+ENGINE_SRC = $(wildcard src/engine/*.c)
 LIBFT_SRC = $(wildcard src/libft/*.c)
 
-SRC = $(PARSING_SRC) $(LIBFT_SRC)
+SRC = $(PARSING_SRC) $(ENGINE_SRC) $(LIBFT_SRC)
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)

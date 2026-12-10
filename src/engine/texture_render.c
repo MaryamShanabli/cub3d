@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 #include <math.h>
 
 static void	set_wall_x(t_game *game, t_ray *ray)

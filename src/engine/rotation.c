@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 #include <math.h>
 
 static void	rotate_vector(double *x, double *y, double cos_a, double sin_a)

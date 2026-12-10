@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 
 static void	fill_rows(t_img *frame, int start, int end, int color)
 {

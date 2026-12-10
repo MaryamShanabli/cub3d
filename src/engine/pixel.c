@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 
 static int	pixel_is_valid(const t_img *img, int x, int y)
 {

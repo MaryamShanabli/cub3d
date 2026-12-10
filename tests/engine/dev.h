@@ -13,7 +13,7 @@
 #ifndef DEV_H
 # define DEV_H
 
-# include "engine.h"
+# include "cub3d.h"
 # include "libft.h"
 
 int		dev_init_scene(t_game *game);

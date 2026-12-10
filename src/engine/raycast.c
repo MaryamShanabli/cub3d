@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 #include <math.h>
 
 static void	setup_ray(t_game *game, int x, t_ray *ray)

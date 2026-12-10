@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "engine.h"
+#include "cub3d.h"
 #include <math.h>
 
 static void	movement_vector(t_game *game, double move[2])

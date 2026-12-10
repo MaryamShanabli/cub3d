@@ -8,7 +8,7 @@ EVENT_TEST_NAME = test_events
 ROOT = ../..
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I$(ROOT) -I$(ROOT)/src/libft \
-	-I$(ROOT)/src/engine -I$(ROOT)/minilibx
+	 -I$(ROOT)/minilibx
 LDFLAGS = -lXext -lX11 -lm
 SRC = dev_main.c dev_scene.c dev_stubs.c dev_failures.c \
 	$(ROOT)/src/engine/init.c $(ROOT)/src/engine/cleanup.c \
@@ -61,7 +61,7 @@ $(MOVE_TEST_NAME): $(LIBFT) $(MOVE_TEST_OBJ)
 $(EVENT_TEST_NAME): $(LIBFT) $(EVENT_TEST_OBJ)
 	$(CC) $(CFLAGS) $(EVENT_TEST_OBJ) $(LIBFT) -o $(EVENT_TEST_NAME)
 
-%.o: %.c dev.h $(ROOT)/cub3d.h $(ROOT)/src/engine/engine.h \
+%.o: %.c dev.h $(ROOT)/cub3d.h \
 	$(ROOT)/src/libft/libft.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
