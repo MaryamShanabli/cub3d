@@ -12,26 +12,28 @@
 
 #include "././cub3d.h"
 
+
 int	is_empty_line(char *line)
 {
-	int	i;
+	int i;
 
 	i = 0;
-	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\n'  || line[i] == '\r')
+	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\n'
+		|| line[i] == '\r')
 		i++;
 	return (line[i] == '\0');
 }
 
 char	*pad_row(t_game *game, char *line, int width)
 {
-	char	*row;
-	int		i;
+	char *row;
+	int i;
 
 	row = malloc(sizeof(char) * (width + 1));
 	if (!row)
 		exit_error(game, "Malloc failed in pad_row");
 	i = 0;
-	while (line[i] && line[i] != '\n' && i < width)
+	while (line[i] && line[i] != '\n' && line[i] != '\r' && i < width)
 	{
 		row[i] = line[i];
 		i++;
@@ -42,14 +44,22 @@ char	*pad_row(t_game *game, char *line, int width)
 	return (row);
 }
 
+static void	helper_add_map_line(t_game *game, char **new_grid, int i)
+{
+	if (!new_grid[i])
+	{
+		free(new_grid);
+		exit_error(game, "Malloc failed in add_map_line");
+	}
+}
 void	add_map_line(t_game *game, char *line)
 {
-	char	**new_grid;
-	int		len;
-	int		i;
+	char **new_grid;
+	int len;
+	int i;
 
 	len = ft_strlen(line);
-	if (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r'))
+	while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r'))
 		len--;
 	if (len > game->scene.map.width)
 		game->scene.map.width = len;
@@ -63,11 +73,7 @@ void	add_map_line(t_game *game, char *line)
 		i++;
 	}
 	new_grid[i] = ft_strdup(line);
-	if (!new_grid[i])
-	{
-		free(new_grid);
-		exit_error(game, "Malloc failed in add_map_line");
-	}
+	helper_add_map_line(game, new_grid, i);
 	new_grid[i + 1] = NULL;
 	free(game->scene.map.grid);
 	game->scene.map.grid = new_grid;
@@ -76,8 +82,8 @@ void	add_map_line(t_game *game, char *line)
 
 void	finalize_grid(t_game *game)
 {
-	int		y;
-	char	*padded;
+	int y;
+	char *padded;
 
 	if (game->scene.map.height == 0)
 		exit_error(game, "Missing map in .cub file");
@@ -90,6 +96,22 @@ void	finalize_grid(t_game *game)
 		y++;
 	}
 }
+static void	process_cub_line(t_game *game, int *map_started)
+{
+	if (!(*map_started) && !parse_element_line(game->scene.curr_line, game))
+	{
+		if (!all_elements_set(&game->scene))
+			exit_error(game, "Missing elements or unknown identifier");
+		*map_started = 1;
+	}
+	if (*map_started)
+	{
+		if (is_empty_line(game->scene.curr_line))
+			exit_error(game, "Empty line inside or after map");
+		add_map_line(game, game->scene.curr_line);
+	}
+}
+
 void	parse_cub_file(char *file_path, t_game *game)
 {
 	int	map_started;
@@ -101,18 +123,7 @@ void	parse_cub_file(char *file_path, t_game *game)
 	game->scene.curr_line = get_next_line(game->scene.fd);
 	while (game->scene.curr_line != NULL)
 	{
-		if (!map_started && !parse_element_line(game->scene.curr_line, game))
-		{
-			if (!all_elements_set(&game->scene))
-				exit_error(game, "Missing elements or unknown identifier");
-			map_started = 1;
-		}
-		if (map_started)
-		{
-			if (is_empty_line(game->scene.curr_line))
-				exit_error(game, "Empty line inside or after map");
-			add_map_line(game, game->scene.curr_line);
-		}
+		process_cub_line(game, &map_started);
 		free(game->scene.curr_line);
 		game->scene.curr_line = get_next_line(game->scene.fd);
 	}
@@ -121,3 +132,34 @@ void	parse_cub_file(char *file_path, t_game *game)
 	finalize_grid(game);
 	validate_map(game);
 }
+// void	parse_cub_file(char *file_path, t_game *game)
+// {
+// 	int map_started;
+
+// 	game->scene.fd = open(file_path, O_RDONLY);
+// 	if (game->scene.fd < 0)
+// 		exit_error(game, "Cannot open .cub file");
+// 	map_started = 0;
+// 	game->scene.curr_line = get_next_line(game->scene.fd);
+// 	while (game->scene.curr_line != NULL)
+// 	{
+// 		if (!map_started && !parse_element_line(game->scene.curr_line, game))
+// 		{
+// 			if (!all_elements_set(&game->scene))
+// 				exit_error(game, "Missing elements or unknown identifier");
+// 			map_started = 1;
+// 		}
+// 		if (map_started)
+// 		{
+// 			if (is_empty_line(game->scene.curr_line))
+// 				exit_error(game, "Empty line inside or after map");
+// 			add_map_line(game, game->scene.curr_line);
+// 		}
+// 		free(game->scene.curr_line);
+// 		game->scene.curr_line = get_next_line(game->scene.fd);
+// 	}
+// 	close(game->scene.fd);
+// 	game->scene.fd = -1;
+// 	finalize_grid(game);
+// 	validate_map(game);
+// }
