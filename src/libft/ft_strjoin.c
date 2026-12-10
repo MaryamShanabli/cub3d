@@ -14,29 +14,20 @@
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	char	*mallo;
-	size_t	lenss;
-	size_t	i;
-	size_t	j;
+	char	*joined;
+	size_t	len1;
+	size_t	len2;
 
-	if (!s1 || !s2)
+	if (!s2)
 		return (NULL);
-	lenss = ft_strlen(s1) + ft_strlen(s2);
-	i = 0;
-	j = 0;
-	mallo = malloc(lenss * sizeof(char) + 1);
-	if (!mallo)
+	if (!s1)
+		return (ft_strdup(s2));
+	len1 = ft_strlen(s1);
+	len2 = ft_strlen(s2);
+	joined = malloc(len1 + len2 + 1);
+	if (!joined)
 		return (NULL);
-	while (s1[i] != 0)
-	{
-		mallo[i] = s1[i];
-		i++;
-	}
-	while (s2[j] != 0)
-	{
-		mallo[i++] = s2[j];
-		j++;
-	}
-	mallo[i] = '\0';
-	return (mallo);
+	ft_memcpy(joined, s1, len1);
+	ft_memcpy(joined + len1, s2, len2 + 1);
+	return (joined);
 }
