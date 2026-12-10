@@ -28,13 +28,11 @@ static int	spawn_index(char spawn)
 static void	set_view(t_player *player, int index)
 {
 	const double	directions[4][2] = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
-	const double	planes[4][2] = {{CAMERA_PLANE, 0},
-		{-CAMERA_PLANE, 0}, {0, -CAMERA_PLANE}, {0, CAMERA_PLANE}};
 
 	player->dir_x = directions[index][0];
 	player->dir_y = directions[index][1];
-	player->plane_x = planes[index][0];
-	player->plane_y = planes[index][1];
+	player->plane_x = -player->dir_y * CAMERA_PLANE;
+	player->plane_y = player->dir_x * CAMERA_PLANE;
 }
 
 int	init_player(t_game *game)

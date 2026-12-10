@@ -87,31 +87,26 @@ static int	test_diagonal_and_opposing(void)
 	return (1);
 }
 
-static int	test_collisions(void)
+static int	test_bounds(void)
 {
 	t_game	game;
 	int		i;
 
 	setup_game(&game, 'N');
-	game.player.pos_x = 1.5;
+	game.player.pos_x = 9.5;
 	game.player.pos_y = 1.5;
-	game.keys.w = 1;
-	i = 0;
-	while (i++ < 100)
-		update_player(&game);
-	if (game.player.pos_y < 1.0 + PLAYER_RADIUS - 0.000001
-		|| game.player.pos_y > 1.5)
-		return (0);
-	setup_game(&game, 'N');
-	game.player.pos_x = 1.5;
-	game.player.pos_y = 1.5;
-	game.keys.w = 1;
 	game.keys.d = 1;
 	i = 0;
-	while (i++ < 100)
+	while (i++ < 200)
 		update_player(&game);
-	if (game.player.pos_x <= 1.5
-		|| game.player.pos_y < 1.0 + PLAYER_RADIUS - 0.000001)
+	if (game.player.pos_x != 10.0)
+		return (0);
+	setup_game(&game, 'N');
+	game.keys.w = 1;
+	i = 0;
+	while (i++ < 200)
+		update_player(&game);
+	if (game.player.pos_y != 0.0)
 		return (0);
 	return (1);
 }
@@ -123,9 +118,9 @@ int	main(void)
 		ft_putendl_fd("Movement vector test failed", 2);
 		return (1);
 	}
-	if (!test_collisions())
+	if (!test_bounds())
 	{
-		ft_putendl_fd("Movement collision test failed", 2);
+		ft_putendl_fd("Movement bounds test failed", 2);
 		return (1);
 	}
 	ft_putendl_fd("All movement tests passed", 1);

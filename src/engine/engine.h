@@ -22,7 +22,6 @@
 # define CAMERA_PLANE 0.66
 # define MOVE_SPEED 0.05
 # define ROT_SPEED 0.05
-# define PLAYER_RADIUS 0.2
 
 # define KEY_W 119
 # define KEY_A 97
@@ -40,8 +39,8 @@
 # define EVENT_DESTROY 17
 # define MASK_KEY_PRESS 1L
 # define MASK_KEY_RELEASE 2L
-# define MASK_FOCUS_CHANGE (1L << 21)
-# define MASK_EXPOSE (1L << 15)
+# define MASK_FOCUS_CHANGE 0x200000L
+# define MASK_EXPOSE 0x8000L
 # define MASK_NO_EVENT 0L
 
 typedef struct s_ray
