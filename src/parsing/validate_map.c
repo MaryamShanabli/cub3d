@@ -16,7 +16,7 @@ int	is_player_char(char c)
 	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
 }
 
- int	is_valid_map_char(char c)
+int	is_valid_map_char(char c)
 {
 	return (c == '0' || c == '1' || c == ' ' || is_player_char(c));
 }
@@ -32,7 +32,8 @@ void	check_surroundings(t_game *game, int x, int y)
 		|| map->grid[y][x - 1] == ' ' || map->grid[y][x + 1] == ' ')
 		exit_error(game, "Map is not closed by walls (adjacent space)");
 }
-static void	validate_map_cell(t_game *game, int x, int y, int *player_count)
+
+void	validate_map_cell(t_game *game, int x, int y, int *player_count)
 {
 	char	c;
 

@@ -6,28 +6,16 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 21:28:31 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/09 23:18:05 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:18:09 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "././cub3d.h"
 
-
-int	is_empty_line(char *line)
-{
-	int i;
-
-	i = 0;
-	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\n'
-		|| line[i] == '\r')
-		i++;
-	return (line[i] == '\0');
-}
-
 char	*pad_row(t_game *game, char *line, int width)
 {
-	char *row;
-	int i;
+	char	*row;
+	int		i;
 
 	row = malloc(sizeof(char) * (width + 1));
 	if (!row)
@@ -52,11 +40,12 @@ static void	helper_add_map_line(t_game *game, char **new_grid, int i)
 		exit_error(game, "Malloc failed in add_map_line");
 	}
 }
+
 void	add_map_line(t_game *game, char *line)
 {
-	char **new_grid;
-	int len;
-	int i;
+	char	**new_grid;
+	int		len;
+	int		i;
 
 	len = ft_strlen(line);
 	while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r'))
@@ -80,23 +69,7 @@ void	add_map_line(t_game *game, char *line)
 	game->scene.map.height++;
 }
 
-void	finalize_grid(t_game *game)
-{
-	int y;
-	char *padded;
-
-	if (game->scene.map.height == 0)
-		exit_error(game, "Missing map in .cub file");
-	y = 0;
-	while (y < game->scene.map.height)
-	{
-		padded = pad_row(game, game->scene.map.grid[y], game->scene.map.width);
-		free(game->scene.map.grid[y]);
-		game->scene.map.grid[y] = padded;
-		y++;
-	}
-}
-static void	process_cub_line(t_game *game, int *map_started)
+void	process_cub_line(t_game *game, int *map_started)
 {
 	if (!(*map_started) && !parse_element_line(game->scene.curr_line, game))
 	{

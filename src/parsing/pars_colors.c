@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 21:21:13 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/09 22:32:47 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:09:32 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,24 @@ int	count_commas(char *line)
 	return (count);
 }
 
+int	parse_single_rgb(t_game *game, char **parts, char *part)
+{
+	int	val;
+
+	if (!part)
+	{
+		free_split(parts);
+		exit_error(game, "Invalid RGB value (must be 0-255)");
+	}
+	val = parse_rgb_component(part);
+	if (val == -1)
+	{
+		free_split(parts);
+		exit_error(game, "Invalid RGB value (must be 0-255)");
+	}
+	return (val);
+}
+
 void	parse_color(t_game *game, int *target, char *line)
 {
 	char	**parts;
@@ -69,11 +87,7 @@ void	parse_color(t_game *game, int *target, char *line)
 	i = 0;
 	while (i < 3)
 	{
-		if (!parts[i] || (rgb[i] = parse_rgb_component(parts[i])) == -1)
-		{
-			free_split(parts);
-			exit_error(game, "Invalid RGB value (must be 0-255)");
-		}
+		rgb[i] = parse_single_rgb(game, parts, parts[i]);
 		i++;
 	}
 	free_split(parts);
