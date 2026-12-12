@@ -29,7 +29,7 @@ This builds `cub3D` together with the bundled MiniLibX and libft. Use `make clea
 For example:
 
 ```sh
-./cub3D textures/test.cub
+./cub3D maps/valid/test.cub
 ```
 
 Controls:
