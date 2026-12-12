@@ -8,6 +8,36 @@ cub3D is a 42 project about creating a first-person view inside a maze with C, M
 
 ## Instructions
 
+### Requirements
+
+A Linux environment with X11 and its extension library (`libX11`, `libXext`), plus `cc` and `make`.
+
+### Build
+
+```sh
+make
+```
+
+This builds `cub3D` together with the bundled MiniLibX and libft. Use `make clean`, `make fclean`, or `make re` to clean or rebuild.
+
+### Run
+
+```sh
+./cub3D path/to/map.cub
+```
+
+For example:
+
+```sh
+./cub3D textures/test.cub
+```
+
+Controls:
+
+- `W`, `A`, `S`, `D`: move through the maze.
+- `Left` / `Right` arrows: rotate the view.
+- `ESC` or the window's red cross: quit cleanly.
+
 ## Resources
 
 ### Raycasting and graphics
@@ -19,4 +49,11 @@ cub3D is a 42 project about creating a first-person view inside a maze with C, M
 
 ### AI use
 
-AI is used only as a learning aid for understanding engine concepts, reviewing code, planning tests, and improving documentation.
+AI was used as a learning and review aid, not to generate the project blindly. It helped with:
+
+- Parsing: reviewing edge cases (map closure, color ranges, texture paths) and generating test maps.
+- Engine: explaining raycasting, DDA, texture projection, and camera-plane mathematics.
+- Code review: checking movement, collision, and cleanup paths.
+- Documentation and tests: drafting the README and planning the parser/engine test matrix.
+
+The authors reviewed, tested, and can explain all submitted code.

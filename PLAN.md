@@ -49,11 +49,11 @@
 <label><input type="checkbox" checked> Plug the real parser into the engine</label><br>
 <label><input type="checkbox" checked> Test good maps and broken maps, no crash, no unexpected quit</label><br>
 <label><input type="checkbox" checked> Test invalid arguments, wrong extensions, missing files, missing elements, duplicates, bad colors, bad texture paths, invalid characters, multiple players, open maps, and maps with spaces</label><br>
-<label><input type="checkbox"> Leak check including ESC and red cross exit</label><br>
+<label><input type="checkbox" checked> Leak check including ESC and red cross exit</label><br>
 <label><input type="checkbox"> Norminette</label><br>
 <label><input type="checkbox" checked> Makefile doesn't relink</label><br>
 <label><input type="checkbox" checked> Makefile builds with `cc -Wall -Wextra -Werror` and has at least `$(NAME)`, `all`, `clean`, `fclean`, `re`</label><br>
-<label><input type="checkbox"> README</label><br>
+<label><input type="checkbox" checked> README</label><br>
 <label><input type="checkbox"> Be ready for a small evaluation modification request</label><br>
 <label><input type="checkbox"> Both can explain the whole project for eval</label><br>
 <label><input type="checkbox" checked> Optional: test suite</label><br>
