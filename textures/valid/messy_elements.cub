@@ -2,18 +2,14 @@
 
    C 18,20,28
 
-EA    ./textures/elden/east.xpm
+EA    ./textures/east.xpm
 
 
 F 46,40,34
-  SO ./textures/elden/south.xpm   
-WE	./textures/elden/west.xpm
-NO ./textures/elden/north.xpm
-
-
+  SO ./textures/south.xpm   
+WE	./textures/west.xpm
+NO ./textures/north.xpm
   1111
  11001
 1100S1
 111111
-
-

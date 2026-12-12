@@ -1,8 +1,8 @@
-XX ./textures/elden/north.xpm
-NO ./textures/elden/north.xpm
-SO ./textures/elden/south.xpm
-WE ./textures/elden/west.xpm
-EA ./textures/elden/east.xpm
+XX ./textures/north.xpm
+NO ./textures/north.xpm
+SO ./textures/south.xpm
+WE ./textures/west.xpm
+EA ./textures/east.xpm
 F 220,100,0
 C 225,30,0
 
