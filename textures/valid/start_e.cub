@@ -1,0 +1,13 @@
+NO ./textures/elden/north.xpm
+SO ./textures/elden/south.xpm
+WE ./textures/elden/west.xpm
+EA ./textures/elden/east.xpm
+
+F 46,40,34
+C 18,20,28
+
+11111
+10001
+10E01
+10001
+11111
