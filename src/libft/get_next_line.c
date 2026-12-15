@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/04 15:25:30 by helfayez          #+#    #+#             */
-/*   Updated: 2025/09/16 17:07:46 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:30:16 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,7 @@ char	*return_line(char *line)
 		i++;
 	mallo = malloc(i + 1);
 	if (!mallo)
-	{
-		free(mallo);
 		return (NULL);
-	}
 	while (j < i)
 	{
 		mallo[j] = line[j];
@@ -85,73 +82,95 @@ char	*save_my_line(char *line)
 
 char	*read_line(int fd, char *line, char *buffer)
 {
-	int		read_fa;
+	int		bytes_read;
 	char	*new_line;
 
 	if (!buffer)
+		return (ft_free(line));
+	bytes_read = 1;
+	while (!ft_strchr(line, '\n') && bytes_read > 0)
 	{
-		free(line);
-		return (NULL);
-	}
-	read_fa = 1;
-	while (!ft_strchr(line, '\n') && read_fa > 0)
-	{
-		read_fa = read(fd, buffer, BUFFER_SIZE);
-		if (read_fa < 0)
-			if (ft_free(line))
-				return (NULL);
-		buffer[read_fa] = '\0';
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read < 0)
+			return (ft_free(line));
+		buffer[bytes_read] = '\0';
 		new_line = ft_strjoin(line, buffer);
 		if (!new_line)
-			if (ft_free(line))
-				return (NULL);
+			return (ft_free(line));
 		free(line);
 		line = new_line;
 	}
 	return (line);
 }
 
-char	*get_next_line(int fd)
-{
-	static char	*line;
-	char		*res;
-	char		*buffer;
+// char	*get_next_line(int fd, char **saved_line)
+// {
+// 	char		*line;
+// 	char		*res;
+// 	char		*buffer;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+// 	if (fd < 0 || BUFFER_SIZE <= 0 || !saved_line)
+// 		return (NULL);
+// 	line = *saved_line;
+// 	buffer = malloc(BUFFER_SIZE + 1);
+// 	if (!buffer)
+// 	{
+// 		free(line);
+// 		*saved_line = NULL;
+// 		return (NULL);
+// 	}
+// 	line = read_line(fd, line, buffer);
+// 	free(buffer);
+// 	*saved_line = line;
+// 	if (!line)
+// 		return (NULL);
+// 	if (line[0] == '\0')
+// 	{
+// 		free(line);
+// 		*saved_line = NULL;
+// 		return (NULL);
+// 	}
+// 	res = return_line(line);
+// 	if (!res)
+// 	{
+// 		free(line);
+// 		*saved_line = NULL;
+// 		return (NULL);
+// 	}
+// 	*saved_line = save_my_line(line);
+// 	return (res);
+// }
+
+char	*get_next_line(int fd, char **saved_line)
+{
+	char	*line;
+	char	*buffer;
+
+	if (fd < 0 || BUFFER_SIZE <= 0 || !saved_line)
 		return (NULL);
-	buffer = malloc(BUFFER_SIZE + 1);
+	line = *saved_line;
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
+	if (!buffer)
+		return (cleanup_line(&line, saved_line));
 	line = read_line(fd, line, buffer);
 	free(buffer);
-	if (!line)
-		return (NULL);
-	if (line[0] == '\0')
-	{
-		free(line);
-		line = NULL;
-		return (NULL);
-	}
-	res = return_line(line);
-	line = save_my_line(line);
-	if (!res)
-		if (ft_free(line))
-			if (ft_free(res))
-				return (NULL);
-	return (res);
+	*saved_line = line;
+	return (extract_next_line(&line, saved_line));
 }
 
-// #include <fcntl.h>     
-// #include <unistd.h>    
-// #include <stdio.h>      
-// #include <stdlib.h>    
+// #include <fcntl.h>
+// #include <unistd.h>
+// #include <stdio.h>
+// #include <stdlib.h>
 
-// #include "get_next_line.h" 
+// #include "get_next_line.h"
 
 // int main(void)
 // {
 //     int     fd;
 //     char    *line;
 
-//    
+//
 //      fd = open("h.txt", O_RDONLY);
 //     if (fd < 0)
 //     {
@@ -159,7 +178,7 @@ char	*get_next_line(int fd)
 //         return (1);
 //     }
 
-//   
+//
 //     while ((line = get_next_line(fd)) != NULL)
 //     {
 //         printf("%s", line);

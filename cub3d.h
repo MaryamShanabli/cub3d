@@ -66,6 +66,7 @@ typedef struct s_scene
 {
 	int		fd;
 	char	*curr_line;
+	char	*gnl_remainder;
 	char	*tex_path[4];
 	int		floor_color;
 	int		ceil_color;

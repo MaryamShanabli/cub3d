@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 14:17:54 by helfayez          #+#    #+#             */
-/*   Updated: 2026/12/12 15:05:21 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:02:18 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,7 @@ void	free_scene(t_scene *scene)
 	{
 		if (scene->tex_path[i])
 			free(scene->tex_path[i]);
-		scene->tex_path[i] = NULL;
-		i++;
+		scene->tex_path[i++] = NULL;
 	}
 	if (scene->map.grid)
 	{
@@ -36,6 +35,8 @@ void	free_scene(t_scene *scene)
 	}
 	if (scene->curr_line)
 		free(scene->curr_line);
+	if (scene->gnl_remainder)
+		free(scene->gnl_remainder);
 	if (scene->fd >= 0)
 		close(scene->fd);
 }

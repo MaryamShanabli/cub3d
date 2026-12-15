@@ -48,6 +48,7 @@ void	init_scene(t_scene *scene)
 	scene->spawn_dir = 0;
 	scene->fd = -1;
 	scene->curr_line = NULL;
+	scene->gnl_remainder = NULL;
 }
 
 void	finalize_grid(t_game *game)

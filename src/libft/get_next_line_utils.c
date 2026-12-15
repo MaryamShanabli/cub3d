@@ -6,7 +6,7 @@
 /*   By: helfayez <helfayez@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/04 15:32:42 by helfayez          #+#    #+#             */
-/*   Updated: 2026/07/14 13:11:05 by helfayez         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:29:52 by helfayez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,8 +89,35 @@ char	*ft_strchr(const char *s, int c)
 // 	return (mallo);
 // }
 
-int	ft_free(void *ptr2)
+char	*ft_free(void *ptr)
 {
-	free(ptr2);
-	return (1);
+	free(ptr);
+	return (NULL);
+}
+
+char	*cleanup_line(char **line, char **saved_line)
+{
+	if (line && *line)
+	{
+		free(*line);
+		*line = NULL;
+	}
+	if (saved_line)
+		*saved_line = NULL;
+	return (NULL);
+}
+
+char	*extract_next_line(char **line, char **saved_line)
+{
+	char	*res;
+
+	if (!*line)
+		return (NULL);
+	if ((*line)[0] == '\0')
+		return (cleanup_line(line, saved_line));
+	res = return_line(*line);
+	if (!res)
+		return (cleanup_line(line, saved_line));
+	*saved_line = save_my_line(*line);
+	return (res);
 }

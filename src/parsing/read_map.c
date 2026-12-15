@@ -93,12 +93,14 @@ void	parse_cub_file(char *file_path, t_game *game)
 	if (game->scene.fd < 0)
 		exit_error(game, "Cannot open .cub file");
 	map_started = 0;
-	game->scene.curr_line = get_next_line(game->scene.fd);
+	game->scene.curr_line = get_next_line(game->scene.fd,
+			&game->scene.gnl_remainder);
 	while (game->scene.curr_line != NULL)
 	{
 		process_cub_line(game, &map_started);
 		free(game->scene.curr_line);
-		game->scene.curr_line = get_next_line(game->scene.fd);
+		game->scene.curr_line = get_next_line(game->scene.fd,
+				&game->scene.gnl_remainder);
 	}
 	close(game->scene.fd);
 	game->scene.fd = -1;
